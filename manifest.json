@@ -1,0 +1,10 @@
+{
+  "extensions": [
+    {
+      "id": "imessage-mobile",
+      "name": "iMessage Mobile",
+      "stylesheets": ["assets/theme.css"],
+      "scripts": ["assets/skin.js"]
+    }
+  ]
+}

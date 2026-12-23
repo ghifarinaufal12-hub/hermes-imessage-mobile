@@ -1,0 +1,214 @@
+/* Base font + accent variables when "iMessage" skin is active */
+:root {
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  --font-conversation: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --accent: #007aff;
+  --accent-hover: #0066d6;
+  --accent-contrast: #ffffff;
+}
+
+:root.dark {
+  --accent: #0a84ff;
+  --accent-hover: #409cff;
+  --accent-contrast: #ffffff;
+}
+
+/* Mobile iMessage layout (<= 640px) */
+@media (max-width: 640px) {
+  :root {
+    --imsg-bg: #ffffff;
+    --imsg-bar: rgba(249, 249, 249, 0.86);
+    --imsg-hairline: rgba(60, 60, 67, 0.18);
+    --imsg-user-bg: #007aff;
+    --imsg-user-fg: #ffffff;
+    --imsg-bot-bg: #e9e9eb;
+    --imsg-bot-fg: #000000;
+    --imsg-muted: #8e8e93;
+    --imsg-input-bg: #ffffff;
+    --imsg-input-border: rgba(60, 60, 67, 0.22);
+    --bg: var(--imsg-bg);
+    --surface: #f2f2f7;
+    --surface2: #e5e5ea;
+    --border: var(--imsg-hairline);
+  }
+
+  :root.dark {
+    --imsg-bg: #000000;
+    --imsg-bar: rgba(28, 28, 30, 0.84);
+    --imsg-hairline: rgba(255, 255, 255, 0.14);
+    --imsg-user-bg: #0a84ff;
+    --imsg-user-fg: #ffffff;
+    --imsg-bot-bg: #262629;
+    --imsg-bot-fg: #ffffff;
+    --imsg-muted: #8e8e93;
+    --imsg-input-bg: #1c1c1e;
+    --imsg-input-border: rgba(255, 255, 255, 0.18);
+    --bg: var(--imsg-bg);
+    --surface: #1c1c1e;
+    --surface2: #2c2c2e;
+    --border: var(--imsg-hairline);
+  }
+
+  :root body {
+    background: var(--imsg-bg) !important;
+    font-family: var(--font-ui) !important;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Frosted iOS navigation bar */
+  :root .app-titlebar {
+    background: var(--imsg-bar) !important;
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 0.5px solid var(--imsg-hairline) !important;
+  }
+
+  /* Transcript area */
+  :root #messages,
+  :root .messages {
+    background: var(--imsg-bg) !important;
+  }
+
+  :root #msgInner {
+    padding: 10px 12px 16px !important;
+    gap: 4px;
+  }
+
+  :root .msg-date-sep {
+    justify-content: center !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    color: var(--imsg-muted) !important;
+    margin: 12px 0 6px !important;
+  }
+
+  /* Outgoing blue bubble */
+  :root .msg-row[data-role="user"] {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-end !important;
+    margin: 4px 0 6px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+
+  :root .msg-row[data-role="user"] .msg-body {
+    max-width: 78% !important;
+    width: fit-content !important;
+    background: var(--imsg-user-bg) !important;
+    color: var(--imsg-user-fg) !important;
+    padding: 9px 14px !important;
+    border-radius: 18px 18px 4px 18px !important;
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+    border: none !important;
+    box-shadow: none !important;
+    word-break: break-word;
+  }
+
+  :root .msg-row[data-role="user"] .msg-body a {
+    color: #ffffff !important;
+    text-decoration: underline;
+  }
+
+  :root .msg-row[data-role="user"] .msg-body code {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    border-radius: 5px;
+    padding: 1px 4px;
+  }
+
+  /* Incoming gray bubble */
+  :root .msg-row[data-role="assistant"],
+  :root .assistant-segment {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 2px 0 6px !important;
+  }
+
+  :root .msg-role.assistant {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    margin: 6px 0 3px 10px !important;
+    font-size: 11px !important;
+    color: var(--imsg-muted) !important;
+  }
+
+  :root .msg-role.assistant .role-icon.assistant {
+    width: 18px !important;
+    height: 18px !important;
+    font-size: 10px !important;
+    background: var(--imsg-muted) !important;
+    color: #ffffff !important;
+  }
+
+  :root .msg-row[data-role="assistant"] .msg-body,
+  :root .assistant-segment > .msg-body {
+    max-width: 85% !important;
+    width: fit-content;
+    background: var(--imsg-bot-bg) !important;
+    color: var(--imsg-bot-fg) !important;
+    padding: 9px 14px !important;
+    border-radius: 18px 18px 18px 4px !important;
+    font-size: 16px !important;
+    line-height: 1.38 !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow-wrap: anywhere;
+  }
+
+  :root .assistant-segment > .msg-body pre,
+  :root .msg-row[data-role="assistant"] .msg-body pre {
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: 12px !important;
+    margin: 6px 0 !important;
+    font-size: 13px !important;
+  }
+
+  :root .msg-body p:first-child { margin-top: 0 !important; }
+  :root .msg-body p:last-child { margin-bottom: 0 !important; }
+
+  /* Frosted bottom composer + pill input + round send button */
+  :root #composerWrap,
+  :root .composer-wrap {
+    background: var(--imsg-bar) !important;
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-top: 0.5px solid var(--imsg-hairline) !important;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom)) !important;
+  }
+
+  :root .composer-box {
+    background: var(--imsg-input-bg) !important;
+    border: 1px solid var(--imsg-input-border) !important;
+    border-radius: 20px !important;
+    padding: 4px 6px 4px 12px !important;
+    box-shadow: none !important;
+  }
+
+  :root textarea#msg {
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+    padding: 6px 0 !important;
+  }
+
+  :root .send-btn {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    border-radius: 999px !important;
+    background: var(--accent) !important;
+    color: #ffffff !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+}
