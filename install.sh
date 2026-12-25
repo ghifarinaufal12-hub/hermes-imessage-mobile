@@ -1,6 +1,4 @@
-cd ~/hermes-imessage-mobile
-
-printf '%s\n' '#!/usr/bin/env sh
+#!/usr/bin/env sh
 set -eu
 
 SRC_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
@@ -15,7 +13,7 @@ cp -r "$SRC_DIR/assets" "$TARGET_DIR/assets"
 echo "Installed extension files to: $TARGET_DIR"
 
 if command -v fish >/dev/null 2>&1; then
-  fish -c "set -Ux HERMES_WEBUI_EXTENSION_STYLESHEET_URLS /extensions/imessage-mobile/assets/theme.css; set -Ux HERMES_WEBUI_EXTENSION_SCRIPT_URLS /extensions/imessage-mobile/assets/skin.js"
+  fish -c 'set -Ux HERMES_WEBUI_EXTENSION_STYLESHEET_URLS /extensions/imessage-mobile/assets/theme.css; set -Ux HERMES_WEBUI_EXTENSION_SCRIPT_URLS /extensions/imessage-mobile/assets/skin.js'
   echo "Configured fish universal env vars."
 else
   echo "Add these to your shell profile:"
@@ -23,7 +21,4 @@ else
   echo "  export HERMES_WEBUI_EXTENSION_SCRIPT_URLS=/extensions/imessage-mobile/assets/skin.js"
 fi
 
-echo "Restart Hermes WebUI and hard-refresh (or open a private tab once) to bypass sw.js cache."' > install.sh
-
-chmod +x install.sh
-
+echo "Restart Hermes WebUI and hard-refresh (or open a private tab once) to bypass sw.js cache."
