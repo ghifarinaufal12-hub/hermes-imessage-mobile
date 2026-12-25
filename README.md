@@ -10,7 +10,14 @@ An iMessage-inspired mobile theme extension for `nesquena/hermes-webui` (Light &
 
 ## Install
 
-Copy this folder to `~/.hermes/webui/extensions` and pass:
+Copy this folder to `~/.hermes/webui/extensions/imessage-mobile` and pass:
 
-- `HERMES_WEBUI_EXTENSION_STYLESHEET_URLS=/extensions/hermes-imessage-mobile/assets/theme.css`
-- `HERMES_WEBUI_EXTENSION_SCRIPT_URLS=/extensions/hermes-imessage-mobile/assets/skin.js`
+- `HERMES_WEBUI_EXTENSION_STYLESHEET_URLS=/extensions/imessage-mobile/assets/theme.css`
+- `HERMES_WEBUI_EXTENSION_SCRIPT_URLS=/extensions/imessage-mobile/assets/skin.js`
+
+## Quick Install (Termux / Linux / macOS)
+
+```sh
+git clone https://github.com/ghifarinaufal12-hub/hermes-imessage-mobile.git
+cd hermes-imessage-mobile
+./install.sh
