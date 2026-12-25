@@ -27,6 +27,3 @@ echo "Restart Hermes WebUI and hard-refresh (or open a private tab once) to bypa
 
 chmod +x install.sh
 
-printf '%s\n' '# Hermes WebUI iMessage Mobile Theme
-
-An iMessage-inspired mobile theme extension for `nesquena/hermes-webui` (Light & Dark mode, `<= 640px`).
