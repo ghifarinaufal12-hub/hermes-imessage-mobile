@@ -1,4 +1,4 @@
-printf '%s\n' '# Hermes WebUI iMessage Mobile Theme
+# Hermes WebUI iMessage Mobile Theme
 
 An iMessage-inspired mobile theme extension for `nesquena/hermes-webui` (Light & Dark mode, `<= 640px`).
 
