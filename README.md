@@ -7,4 +7,7 @@ An iMessage-inspired mobile theme extension for `nesquena/hermes-webui` (Light &
 ```sh
 git clone https://github.com/ghifarinaufal12-hub/hermes-imessage-mobile.git
 cd hermes-imessage-mobile
-./install.sh
+sh install.sh
+```
+
+Then restart Hermes WebUI and hard-refresh your browser.
